@@ -3,11 +3,19 @@
     "guid": "73e497d0-5362-4c43-9505-c63f1c1eaa02",
     "name": "Studio Collections",
     "overview": "Custom studio groups on your Jellyfin home screen",
-    "description": "Studio Collections brings custom studio groups to your Jellyfin home screen. Combine multiple production studios into a single card, customize logos, colors and hover videos, and browse movies and series using native Jellyfin navigation. Optional per-user counts, random ordering and hiding empty groups respect accessible library content. Administrators can reorder groups, import and export settings, and download a ZIP backup of saved configuration and local media. Developed by floxiby. Requires JavaScript Injector and Jellyfin 12.4.",
+    "description": "Studio Collections brings custom studio groups as a Home Screen Sections section on your Jellyfin home screen. Combine multiple production studios into a single card, customize logos and hover videos with daily gradient colors, and browse movies and series using native Jellyfin navigation. Optional per-user counts, daily random ordering and hiding empty groups respect accessible library content. Administrators can reorder groups, import and export settings, and download a ZIP backup of saved configuration and local media. Developed by floxiby. Requires Home Screen Sections 3.0.4.0, JavaScript Injector and Jellyfin 12.4.",
     "owner": "floxiby",
     "category": "General",
-    "imageUrl": "https://raw.githubusercontent.com/floxiby/Studio-Collections---Jellyfin/main/thumb.png",
+    "imageUrl": "https://raw.githubusercontent.com/floxiby/StudioCollections-Jellyfin/main/thumb.png",
     "versions": [
+      {
+        "version": "1.1.1.0",
+        "changelog": "1.1.1: code cleanup, consolidated home and admin requests, lazy editor, media signature checks, regression tests. HSS 3.0.4.0 still required.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/floxiby/StudioCollections-Jellyfin/releases/download/v1.1.1/StudioCollections-1.1.1.0.zip",
+        "checksum": "628ca3130a5691d8ab4a1175891af6da",
+        "timestamp": "2026-12-19T14:58:09Z"
+      },
       {
         "version": "1.0.4.0",
         "changelog": "1.0.4: Replace the visible horizontal studio scrollbar with Jellyfin-style previous/next arrows aligned to the section heading. Preserve touch scrolling and responsive layouts.",
