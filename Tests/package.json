@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node syntax.cjs && node hss-dom.cjs && node admin-dom.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}

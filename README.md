@@ -1,55 +1,41 @@
-# Studio Collections 1.0.4
+# Studio Collections 1.1.1
 
 **Maintainer: [floxiby](https://github.com/floxiby)** · GPL-3.0-only · Jellyfin 12.4 / .NET 10
 
 [Documentation française](README.fr.md) | [Release history](CHANGELOG.md) | [Security review](SECURITY-REVIEW.md)
 
-Studio Collections adds customizable production-studio groups to the top of the Jellyfin web home screen. Combine multiple studio IDs in one card, choose logos, colors and hover videos, and open the native movie/series list. Optional counts and empty-group filtering use the signed-in user's accessible library. Random ordering never changes the saved group order.
+Studio Collections adds customizable production-studio groups as a Home Screen Sections section on the Jellyfin web home screen. Combine multiple studio IDs in one card, choose logos and hover videos with automatic gradient colors, and open the native movie/series list. Optional counts and empty-group filtering use the signed-in user's accessible library. Random ordering never changes the saved group order.
 
-## Easy installation (recommended)
+## Installation and upgrade (Windows)
 
-**No compilation is needed.** Install and enable JavaScript Injector separately (use the JavaScript Injector plugin compatible with your Jellyfin server).
-
-1. Open **Jellyfin Dashboard > Plugins > Repositories > Add**.
-2. Enter name `Studio Collections` and repository URL:
-
-   `https://raw.githubusercontent.com/floxiby/Studio-Collections---Jellyfin/main/manifest.json`
-
-3. Save, open the **Catalog**, select **Studio Collections** and click **Install**.
-4. Restart Jellyfin, then open the Studio Collections plugin settings to configure your groups.
-
-[Download the public release](https://github.com/floxiby/Studio-Collections---Jellyfin/releases/tag/v1.0.4). The binary is compiled in GitHub Actions without any third-party studio logos/videos.
-
-## Manual installation / source build (Windows)
-
-Install and enable JavaScript Injector. Install the .NET 10 SDK for building. Extract the source archive, optionally copy your own licensed `presets` directory, then run in PowerShell:
+Install and enable **Home Screen Sections 3.0.4.0**, its requirements (File Transformation and Plugin Pages), and JavaScript Injector. Install the .NET 10 SDK for building. Extract the source archive, optionally copy your own licensed `presets` directory, then run in PowerShell:
 
 ```powershell
 dotnet restore
 dotnet build -c Release
 ```
 
-Stop Jellyfin. Back up the previous plugin directory **outside** the plugins directory. Keep the existing XML configuration and `StudioCollectionsMedia` data directory. Copy only `bin/Release/net10.0/Jellyfin.Plugin.StudioCollections.dll`, `meta.json`, `thumb.png` and `icon.png` into a new `StudioCollections_1.0.4.0` directory under the Jellyfin plugins directory (typically `%ProgramData%\Jellyfin\Server\plugins`). Restart Jellyfin and refresh the browser with Ctrl+F5. The plugin registers its loader with JavaScript Injector automatically.
+Stop Jellyfin. Back up the previous plugin directory **outside** the plugins directory. Keep the existing XML configuration and `StudioCollectionsMedia` data directory. Copy only `bin/Release/net10.0/Jellyfin.Plugin.StudioCollections.dll`, `meta.json`, `thumb.png` and `icon.png` into a new `StudioCollections_1.1.1.0` directory under the Jellyfin plugins directory (typically `%ProgramData%\Jellyfin\Server\plugins`). Restart Jellyfin and refresh the browser with Ctrl+F5. The plugin registers its loader with JavaScript Injector automatically.
 
 
-## External presets without recompiling (1.0.1)
+## Required Home Screen Sections integration
 
-After catalog installation, create a **presets** folder beside the installed DLL, e.g.:
+In the Home Screen Sections admin section settings, locate **Studio Collections**, enable it if necessary, choose its placement, and save. In Modular Home, enable the new section for each user when user overrides are allowed. Refresh the web client. HSS owns section presence and order; Studio Collections only mounts the custom cards within its registered slot, including lazy-loaded pages. Native HSS item preview can be empty because studio groups are not Jellyfin items; no fake items are created. HSS native card-view settings do not change the custom studio cards. The Studio Collections diagnostics tab reports registration and detected HSS version.
 
-    C:\ProgramData\Jellyfin\Server\plugins\Studio Collections_1.0.4.0\presets\
+JavaScript Injector remains necessary for the custom renderer and group navigation. No standalone section is rendered without HSS.
 
-Copy supported preset filenames directly into that folder: for example disney.webp, disney.mp4, marvel-studios.webp and marvel-studios.mp4. Logos must be WEBP; videos MP4. No rebuild or server restart is needed after copying; refresh the browser (Ctrl+F5). The actual plugin version directory may differ.
+## Rotation quotidienne: rotation and video
 
-**Recommended for updates:** use StudioCollectionsMedia/presets under Jellyfin's DataPath (typically C:\ProgramData\Jellyfin\Server\StudioCollectionsMedia\presets\ on Windows, but the path depends on installation). Lookup priority: beside DLL, persistent DataPath, embedded resources. Versioned plugin directories may be replaced during upgrades.
-
-Third-party media are not bundled in public releases. Only add media you are allowed to use.
-
-
-**1.0.2 fix:** also searches `C:\ProgramData\Jellyfin\Server\StudioCollectionsMedia\presets\` when Jellyfin's DataPath points into a child directory. Administrators can inspect `/StudioCollections/admin/preset-diagnostics` on their server to see which folders and preset files were detected.
+- JMSFusion-inspired HSL gradients are fully automatic. Previous manual colors are ignored, including on configuration import.
+- The native Jellyfin daily rotation task creates a new palette and order on each scheduled (00:01 local time) or manual run. The latest draw persists in `StudioCollectionsMedia/daily-studios.json` until the next execution, even after restart. If the server was offline at the scheduled time, run the task manually or wait for the next trigger.
+- If the previous version registered a persisted startup trigger, remove it in Jellyfin's task settings, keeping the daily trigger only.
+- Random ordering remains optional; the positional gradient palette always changes. New groups are appended to the shuffle until the next rotation.
+- Active web home screens check for a new revision about every 30 seconds. Diagnostics show the last generation timestamp.
+- The global hover playback delay is configurable from 0 to 5000 ms (default: 180 ms). Leaving the card cancels pending playback. The delay also applies to the admin preview and is included in backups.
 
 ## Configuration
 
-Open Dashboard > Plugins > Studio Collections > Settings. Create groups, select associated studios, choose preset/local/HTTPS media or no media, and set colors. Reorder groups by dragging or using the arrows. Save changes. General settings control the section title, hover videos, counts, random order and empty-group filtering. Counts and filtering use native API requests and a short per-user memory cache. API errors do not hide groups.
+Open Dashboard > Plugins > Studio Collections > Settings. Create groups, select associated studios, choose preset/local/HTTPS media or no media, and configure the hover delay. Reorder groups by dragging or using the arrows. Save changes. General settings control the section title, hover videos and their delay, counts, random order and empty-group filtering. Counts and filtering use native API requests and a short per-user memory cache. API errors do not hide groups.
 
 ## Backup and recovery
 
@@ -57,7 +43,7 @@ The Backup tab exports JSON or a ZIP containing saved configuration and local me
 
 ## Metadata and distribution
 
-The local thumbnail is `thumb.png` (1280 × 720); `meta.json` references it via `imagePath`. The developer is floxiby. A manually installed plugin can still show an empty native catalog description or unknown repository because Jellyfin fetches catalog details from a repository. The source repository is https://github.com/floxiby/Studio-Collections---Jellyfin. The [public Jellyfin catalog manifest](manifest.json) now references a compiled GitHub Release and its exact MD5 checksum. The release is built automatically with GitHub Actions. See `RELEASING.md` for release maintenance. See `RELEASING.md`.
+The local thumbnail is `thumb.png` (1280 × 720); `meta.json` references it via `imagePath`. The developer is floxiby. A manually installed plugin can still show an empty native catalog description or unknown repository because Jellyfin fetches catalog details from a repository. The source repository is https://github.com/floxiby/StudioCollections-Jellyfin. The generated manifest is not installable until a matching compiled release ZIP is publicly available and its MD5 checksum is recorded. Use `Publish-Repository.ps1` to produce the distributable ZIP and manifest after a clean build. See `RELEASING.md`.
 
 ## Security and credits
 

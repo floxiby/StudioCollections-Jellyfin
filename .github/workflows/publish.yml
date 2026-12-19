@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Reject third-party preset media
         run: |
           if [ -d presets ]; then
@@ -34,8 +37,11 @@ jobs:
         run: |
           dotnet restore
           dotnet build -c Release --no-restore
-          node --check studio.js
-          node --check injector.js
+      - name: Regression tests
+        run: |
+          dotnet run --project Tests/ContractTests.csproj -c Release
+          npm ci --prefix Tests
+          npm test --prefix Tests
       - name: Prepare release archive and Jellyfin catalog
         id: package
         run: |
@@ -101,7 +107,7 @@ jobs:
           else
             gh release create "$TAG" "$ZIP" SHA256SUMS.txt \
               --title "Studio Collections $TAG" \
-              --notes 'First public build of Studio Collections for Jellyfin 12.4. Requires JavaScript Injector. No third-party preset media are included.' \
+              --notes 'Studio Collections for Jellyfin 12.4. Requires Home Screen Sections 3.0.4.0 and JavaScript Injector. No third-party preset media are included.' \
               --target "$GITHUB_SHA"
           fi
       - name: Publish catalog manifest after release

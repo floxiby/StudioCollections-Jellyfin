@@ -1,10 +1,11 @@
 param(
-  [string]$Repository = 'floxiby/Studio-Collections---Jellyfin',
-  [string]$Tag = 'v1.0.0'
+  [string]$Repository = 'floxiby/StudioCollections-Jellyfin',
+  [string]$Tag = ''
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $meta = Get-Content (Join-Path $root 'meta.json') -Raw | ConvertFrom-Json
+if (!$Tag) { $Tag = 'v' + (($meta.version -split '\.')[0..2] -join '.') }
 $dll = Join-Path $root 'bin/Release/net10.0/Jellyfin.Plugin.StudioCollections.dll'
 if (!(Test-Path $dll)) { throw 'Compiler avec dotnet build -c Release avant publication.' }
 if (Test-Path (Join-Path $root 'presets')) {

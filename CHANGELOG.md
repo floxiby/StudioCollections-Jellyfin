@@ -1,26 +1,29 @@
 # Changelog / Historique des versions
 
-## 1.0.4 (2026-12-16)
+## 1.1.1 (2026-12-19)
 
-- FR : Carrousel des studios avec flèches de navigation alignées à droite du titre, à la manière de Jellyfin. Barre horizontale masquée, défilement tactile conservé.
-- EN: Studio carousel with Jellyfin-style arrows aligned to the section heading, hidden scrollbar and retained touch scrolling.
+- FR : sources restructurées, un appel accueil, sauvegarde commune des réglages et groupes, éditeurs différés, catalogue commun des presets, suppression des restes de l'ancien cache disque, contrôle des signatures des médias, vérification de rotation toutes les 30 s ou au retour de focus, tests automatisés.
+- EN: reorganized sources, single home request, combined configuration save, lazy editors, shared preset catalog, old disk cache remnants removed, upload signature validation, 30-second rotation checks and checks on focus, automated tests.
+
+## 1.1.0 TEST (non publiée)
+
+- FR : Home Screen Sections 3.0.4.0 obligatoire, inscription par l'API officielle, rendu des cartes dans l'emplacement attribué par HSS, suppression de l'insertion forcée et diagnostic HSS. Nettoyage des observateurs de carrousel et limitation de la réécriture de navigation aux liens du plugin.
+- EN: Required Home Screen Sections 3.0.4.0 integration via registration API, custom cards rendered in the HSS placement, no standalone row, HSS diagnostics. Dispose carousel observers and restrict navigation rewriting to plugin routes.
+
+## 1.0.6 TEST (non publiée)
+
+- FR : Suppression des couleurs manuelles, délai de survol configurable (0 à 5000 ms), nouveau tirage à chaque exécution de la tâche, révision indépendante du jour et actualisation de l'accueil actif en environ 10 secondes.
+- EN: Remove manual colors, configurable hover delay (0–5000 ms), new draw on every task execution, revision independent of date, active home refresh in about 10 seconds.
+
+## 1.0.5 TEST (non publiée)
+
+- FR : Dégradés HSL à trois niveaux et ombres colorées inspirés de JMSFusion, teintes calculées sur le serveur et éloignées pour les cartes voisines. Tirage de l’ordre une fois par jour via tâche planifiée native Jellyfin, persistant après redémarrage. Couleurs personnalisées conservées.
+- EN: JMSFusion-inspired three-stop HSL gradients and colored shadows; server-side per-position palette and once-daily persisted shuffle via a native Jellyfin scheduled task. Custom colors preserved.
 
 
-## 1.0.3 (2026-12-15)
-
-- FR : Corrige l'affichage intempestif sur les onglets Jellyfin Enhanced (jeTab). Supprime la section sur les autres pages et la restaure une seule fois au retour à l'accueil. Sept tests fonctionnels validés sur le serveur.
-- EN: Prevent cards on Jellyfin Enhanced tabs (jeTab), remove stale home sections on navigation and restore a single row on return. Seven functional checks passed on the target server.
-
-
-## 1.0.2 (2026-12-15)
-
-- FR : Corrige la recherche des presets dans le dossier Server même si le DataPath de Jellyfin est dans `data`. Ajoute un endpoint de diagnostic réservé aux administrateurs.
-- EN: Support preset lookup in the Jellyfin Server root when DataPath is a nested `data` directory. Add admin-only preset diagnostics.
-
-## 1.0.1 (2026-12-15)
-
-- FR : Prise en charge des logos/vidéos prédéfinis externes via presets à côté de la DLL ou dans le DataPath persistant, sans recompilation. Anciens presets embarqués conservés en secours.
-- EN: Optional external preset logos/videos from the plugin DLL folder or persistent DataPath, with embedded-resource fallback.
+## 1.0.4 TEST
+- FR : Navigation horizontale par flèches en surimpression et scrollbar masquée. Défilement tactile conservé.
+- EN: Overlay edge chevrons for horizontal navigation, hidden scrollbar, touch scrolling retained.
 
 ## 1.0.0 (2026-12-15)
 

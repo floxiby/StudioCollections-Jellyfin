@@ -5,12 +5,17 @@ using MediaBrowser.Controller;
 using MediaBrowser.Controller.Plugins;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using MediaBrowser.Model.Tasks;
 using Microsoft.Extensions.Logging;
 namespace StudioCollections;
 public sealed class ServiceRegistrator : IPluginServiceRegistrator
 {
     public void RegisterServices(IServiceCollection services, IServerApplicationHost applicationHost)
-        => services.AddHostedService<IntegrationService>();
+    {
+        services.AddHostedService<IntegrationService>();
+        services.AddHostedService<HomeScreenSectionsIntegration>();
+        services.AddSingleton<IScheduledTask, DailyStudioRotationTask>();
+    }
 }
 public sealed class IntegrationService(ILogger<IntegrationService> logger) : BackgroundService
 {
@@ -29,7 +34,7 @@ public sealed class IntegrationService(ILogger<IntegrationService> logger) : Bac
                 {
                     using var stream = typeof(Plugin).Assembly.GetManifestResourceStream("StudioCollections.injector.js")!;
                     using var reader = new StreamReader(stream);
-                    var payload = JsonSerializer.Serialize(new { id = "studio-collections-loader", name = "Studio Collections", script = await reader.ReadToEndAsync(stoppingToken), enabled = true, module = false, requiresAuthentication = false, pluginId = "73e497d0-5362-4c43-9505-c63f1c1eaa02", pluginName = "Studio Collections", pluginVersion = "1.0.4.0" });
+                    var payload = JsonSerializer.Serialize(new { id = "studio-collections-loader", name = "Studio Collections", script = await reader.ReadToEndAsync(stoppingToken), enabled = true, module = false, requiresAuthentication = false, pluginId = "73e497d0-5362-4c43-9505-c63f1c1eaa02", pluginName = "Studio Collections", pluginVersion = "1.1.1.0" });
                     var parse = method.GetParameters()[0].ParameterType.GetMethod("Parse", new[] { typeof(string) })!;
                     if (method.Invoke(null, new[] { parse.Invoke(null, new object[] { payload }) }) is true)
                     {

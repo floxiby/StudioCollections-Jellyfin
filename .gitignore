@@ -16,3 +16,5 @@ repository/
 # Platform / editor
 .DS_Store
 Thumbs.db
+
+**/node_modules/

@@ -3,19 +3,20 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.0.4.0</Version>
+    <Version>1.1.1.0</Version>
     <Authors>floxiby</Authors>
     <Description>Grouped studio cards for Jellyfin</Description>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <AssemblyName>Jellyfin.Plugin.StudioCollections</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Tests/**/*.cs" />
     <PackageReference Include="Jellyfin.Controller" Version="12.4.0" ExcludeAssets="runtime" />
     <PackageReference Include="Jellyfin.Model" Version="12.4.0" ExcludeAssets="runtime" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <EmbeddedResource Include="studio.js" LogicalName="StudioCollections.studio.js" />
-    <EmbeddedResource Include="config.html" LogicalName="StudioCollections.config.html" />
-    <EmbeddedResource Include="injector.js" LogicalName="StudioCollections.injector.js" />
+    <EmbeddedResource Include="Web/studio.js" LogicalName="StudioCollections.studio.js" />
+    <EmbeddedResource Include="Web/config.html" LogicalName="StudioCollections.config.html" />
+    <EmbeddedResource Include="Web/injector.js" LogicalName="StudioCollections.injector.js" />
     <EmbeddedResource Include="presets/columbia-pictures.webp" LogicalName="StudioCollections.presets.columbia-pictures.webp" Condition="Exists('presets/columbia-pictures.webp')" />
     <EmbeddedResource Include="presets/columbia-pictures.mp4" LogicalName="StudioCollections.presets.columbia-pictures.mp4" Condition="Exists('presets/columbia-pictures.mp4')" />
     <EmbeddedResource Include="presets/dc.webp" LogicalName="StudioCollections.presets.dc.webp" Condition="Exists('presets/dc.webp')" />
